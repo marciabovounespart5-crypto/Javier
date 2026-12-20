@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caminho do Acolhimento — Jogo Cooperativo DUA</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #EEF2FF; color: #1E293B; padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+    h1 { color: #4338CA; text-align: center; margin-bottom: 0.5rem; }
+    p.sub { text-align: center; color: #6366F1; margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .board { display: flex; gap: 0.5rem; overflow-x: auto; padding: 1rem 0; margin-bottom: 1.5rem; }
+    .step { min-width: 70px; height: 70px; background: white; border: 3px solid #818CF8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; color: #3730A3; position: relative; }
+    .step.active { background: #FEF08A; border-color: #EAB308; transform: scale(1.1); box-shadow: 0 0 15px rgba(234, 179, 8, 0.5); }
+    .dice-area { text-align: center; background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-dice { background: #4F46E5; color: white; border: none; padding: 0.8rem 1.8rem; font-size: 1.1rem; font-weight: 700; border-radius: 10px; cursor: pointer; }
+    .btn-dice:hover { background: #3730A3; }
+    .card-box { background: #F5F3FF; border: 2px solid #8B5CF6; padding: 1.2rem; border-radius: 12px; margin-top: 1.5rem; text-align: center; }
+  </style>
+</head>
+<body>
+
+  
+  <div style="background:#DBEAFE; border:2px solid #93C5FD; padding:0.8rem; border-radius:12px; margin-bottom:1.2rem; display:flex; gap:0.6rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+    <a href="../../index.html" style="background:#2563EB; color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.9rem;">⬅ Tela Inicial</a>
+    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+      <a href="../sons/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🔊 Sons</a>
+      <a href="../heterogenericos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🏰 Artigos</a>
+      <a href="../contracoes/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧩 Contrações</a>
+      <a href="../falsosamigos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧠 Cognatos</a>
+      <a href="../mercado/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🛒 Mercado</a>
+      <a href="../caminho/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🎲 Tabuleiro</a>
+      <a href="../../docentes/index.html" style="background:#7C3AED; color:white; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">📚 Docentes</a>
+    </div>
+  </div>
+
+
+  <h1>🎲 Caminho do Acolhimento</h1>
+  <p class="sub">Jogo de Tabuleiro 100% Cooperativo: Vamos ajudar o Amigo Viajante a se sentir em casa na nova escola!</p>
+
+  <div class="board" id="board-steps"></div>
+
+  <div class="dice-area">
+    <h2>🧸 Posição do Amigo Viajante: Casa <span id="pos-num">1</span> de 10</h2>
+    <button class="btn-dice" onclick="rollDice()">🎲 Rolar o Dado da Empatia</button>
+  </div>
+
+  <div id="card-display" class="card-box" style="display:none;">
+    <h3 id="card-title" style="color:#6D28D9; margin-bottom:0.5rem;">Cartão de Situação</h3>
+    <p id="card-text" style="font-size:1.1rem; margin-bottom:1rem;"></p>
+    <button style="background:#10B981; color:white; border:none; padding:0.6rem 1.2rem; border-radius:8px; font-weight:700; cursor:pointer;" onclick="playAudioCard()">🔊 Ouvir Acolhimento em Português</button>
+  </div>
+
+  <script>
+    let pos = 1;
+    const maxPos = 10;
+    const cards = [
+      "O amigo ainda não entende algumas palavras em português. Vamos sorrir e usar mímica!",
+      "O amigo está sozinho no recreio. Vamos convidá-lo para brincar de bola?",
+      "O amigo quer saber onde fica a merenda. Vamos mostrar o caminho da cantina!",
+      "O amigo trouxe uma comida diferente do seu país. Vamos aprender o nome dela com carinho!",
+      "O amigo está feliz por ter novos colegas acolhedores! Parabéns a toda a turma!"
+    ];
+
+    function renderBoard() {
+      const container = document.getElementById('board-steps');
+      container.innerHTML = '';
+      for (let i = 1; i <= maxPos; i++) {
+        const div = document.createElement('div');
+        div.className = 'step' + (i === pos ? ' active' : '');
+        div.textContent = i === maxPos ? '🏫' : i;
+        container.appendChild(div);
+      }
+      document.getElementById('pos-num').textContent = pos;
+    }
+
+    function rollDice() {
+      const roll = Math.floor(Math.random() * 3) + 1;
+      pos = Math.min(maxPos, pos + roll);
+      renderBoard();
+
+      const cardDisplay = document.getElementById('card-display');
+      cardDisplay.style.display = 'block';
+
+      if (pos >= maxPos) {
+        document.getElementById('card-title').textContent = '🎉 Chegamos à Escola Acolhedora!';
+        document.getElementById('card-text').textContent = 'Conseguimos! Todos ajudaram o Amigo Viajante a se sentir seguro e feliz. Uma escola boa é uma escola acolhedora para todos!';
+        playAudio('Parabéns! Chegamos à escola acolhedora!');
+      } else {
+        const randomCard = cards[Math.floor(Math.random() * cards.length)];
+        document.getElementById('card-title').textContent = '🌟 Cartão da Empatia (Avançou ' + roll + ' casas)';
+        document.getElementById('card-text').textContent = randomCard;
+        playAudio(randomCard);
+      }
+    }
+
+    function playAudioCard() {
+      const text = document.getElementById('card-text').textContent;
+      playAudio(text);
+    }
+
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    renderBoard();
+  </script>
+</body>
+</html>

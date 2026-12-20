@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quebra-Cabeça de Contrações Gramaticais — PLAc Anos Iniciais</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #EFF6FF; color: #1E293B; padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+    h1 { color: #1D4ED8; text-align: center; margin-bottom: 0.5rem; }
+    p.sub { text-align: center; color: #1E40AF; margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .puzzle-box { background: white; border-radius: 16px; padding: 1.8rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 2px solid #BFDBFE; margin-bottom: 1.5rem; }
+    .puzzle-flex { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin: 1.5rem 0; flex-wrap: wrap; }
+    .piece { background: #DBEAFE; border: 3px dashed #3B82F6; padding: 0.8rem 1.2rem; border-radius: 12px; font-size: 1.4rem; font-weight: 800; color: #1E40AF; }
+    .plus { font-size: 1.5rem; font-weight: 800; color: #93C5FD; }
+    .btn-fuse { background: #10B981; color: white; border: none; padding: 0.9rem 2rem; border-radius: 12px; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+    .btn-fuse:hover { background: #059669; }
+    .result-box { background: #FEF08A; border: 3px solid #EAB308; padding: 1.2rem; border-radius: 12px; font-size: 1.5rem; font-weight: 800; color: #854D0E; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+
+  
+  <div style="background:#DBEAFE; border:2px solid #93C5FD; padding:0.8rem; border-radius:12px; margin-bottom:1.2rem; display:flex; gap:0.6rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+    <a href="../../index.html" style="background:#2563EB; color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.9rem;">⬅ Tela Inicial</a>
+    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+      <a href="../sons/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🔊 Sons</a>
+      <a href="../heterogenericos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🏰 Artigos</a>
+      <a href="../contracoes/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧩 Contrações</a>
+      <a href="../falsosamigos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧠 Cognatos</a>
+      <a href="../mercado/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🛒 Mercado</a>
+      <a href="../caminho/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🎲 Tabuleiro</a>
+      <a href="../../docentes/index.html" style="background:#7C3AED; color:white; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">📚 Docentes</a>
+    </div>
+  </div>
+
+
+  <h1>🧩 Quebra-Cabeça de Contrações</h1>
+  <p class="sub">Em espanhol dizemos <em>"en la escuela"</em>, mas em português juntamos a preposição e o artigo!</p>
+
+  <div class="puzzle-box">
+    <h2>Desafio <span id="puzzle-step">1</span> de 4</h2>
+    
+    <div class="puzzle-flex">
+      <div class="piece" id="p1">EM</div>
+      <div class="plus">+</div>
+      <div class="piece" id="p2">A</div>
+      <div class="plus">+</div>
+      <div style="font-size:1.3rem; font-weight:700; color:#1E293B;">ESCOLA</div>
+    </div>
+
+    <p style="font-size:1.1rem; margin-bottom:1rem; color:#475569;">Como fica em Português? Não dizemos "em a escola"!</p>
+
+    <button class="btn-fuse" onclick="fuse()">⚡ Fundir Peças Gramaticais</button>
+
+    <div id="result-area"></div>
+  </div>
+
+  <script>
+    const puzzles = [
+      { p1: 'EM', p2: 'A', noun: 'ESCOLA', res: 'NA ESCOLA', audio: 'Vou estudar na escola!' },
+      { p1: 'EM', p2: 'O', noun: 'LIVRO', res: 'NO LIVRO', audio: 'Está escrito no livro!' },
+      { p1: 'DE', p2: 'O', noun: 'MENINO', res: 'DO MENINO', audio: 'O lápis é do menino!' },
+      { p1: 'DE', p2: 'A', noun: 'PROFESSORA', res: 'DA PROFESSORA', audio: 'A sala é da professora!' }
+    ];
+
+    let pIdx = 0;
+
+    function renderPuzzle() {
+      if (pIdx < puzzles.length) {
+        const item = puzzles[pIdx];
+        document.getElementById('puzzle-step').textContent = (pIdx + 1);
+        document.getElementById('p1').textContent = item.p1;
+        document.getElementById('p2').textContent = item.p2;
+        document.getElementById('result-area').innerHTML = '';
+      } else {
+        document.getElementById('result-area').innerHTML = '<div class="result-box">🎉 Sensacional! Você dominou todas as contrações do português!</div>';
+        playAudio('Sensacional! Você aprendeu as contrações da língua portuguesa!');
+      }
+    }
+
+    function fuse() {
+      const item = puzzles[pIdx];
+      const resArea = document.getElementById('result-area');
+      resArea.innerHTML = '<div class="result-box">✨ ' + item.p1 + ' + ' + item.p2 + ' = <strong>' + item.res + '</strong></div>';
+      playAudio(item.p1 + ' mais ' + item.p2 + ' resulta em: ' + item.res + '. ' + item.audio);
+      pIdx++;
+      setTimeout(() => { renderPuzzle(); }, 2500);
+    }
+
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    renderPuzzle();
+  </script>
+</body>
+</html>

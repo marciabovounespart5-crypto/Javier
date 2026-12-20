@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa dos Artigos Heterogenéricos — PLAc Anos Iniciais</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #ECFDF5; color: #1E293B; padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+    h1 { color: #047857; text-align: center; margin-bottom: 0.5rem; }
+    p.sub { text-align: center; color: #065F46; margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .houses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .house-box { background: white; border: 3px solid #10B981; border-radius: 16px; padding: 1.2rem; text-align: center; min-height: 180px; }
+    .house-box.female { border-color: #EC4899; }
+    .house-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.8rem; }
+    .word-card { background: white; border: 2px solid #CBD5E1; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .word-title { font-size: 1.3rem; font-weight: 800; color: #1E293B; margin-bottom: 0.4rem; }
+    .word-es { font-size: 0.95rem; color: #64748B; font-style: italic; margin-bottom: 1rem; }
+    .btn-group { display: flex; gap: 0.8rem; justify-content: center; }
+    .btn-art { border: none; color: white; padding: 0.8rem 1.5rem; border-radius: 10px; font-weight: 800; font-size: 1.1rem; cursor: pointer; flex: 1; }
+    .btn-m { background: #3B82F6; }
+    .btn-f { background: #EC4899; }
+    .feedback { margin-top: 1rem; padding: 1rem; border-radius: 10px; font-weight: 700; text-align: center; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+
+  
+  <div style="background:#DBEAFE; border:2px solid #93C5FD; padding:0.8rem; border-radius:12px; margin-bottom:1.2rem; display:flex; gap:0.6rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+    <a href="../../index.html" style="background:#2563EB; color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.9rem;">⬅ Tela Inicial</a>
+    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+      <a href="../sons/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🔊 Sons</a>
+      <a href="../heterogenericos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🏰 Artigos</a>
+      <a href="../contracoes/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧩 Contrações</a>
+      <a href="../falsosamigos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧠 Cognatos</a>
+      <a href="../mercado/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🛒 Mercado</a>
+      <a href="../caminho/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🎲 Tabuleiro</a>
+      <a href="../../docentes/index.html" style="background:#7C3AED; color:white; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">📚 Docentes</a>
+    </div>
+  </div>
+
+
+  <h1>🏰 Casa dos Artigos Heterogenéricos</h1>
+  <p class="sub">Em espanhol dizemos <em>"la leche"</em> ou <em>"el árbol"</em>, mas e em Português? Descubra o artigo correto!</p>
+
+  <div class="houses-grid">
+    <div class="house-box">
+      <div class="house-title" style="color:#2563EB;">🏠 Casa do MASCULINO</div>
+      <div style="font-size:1.1rem; font-weight:700; color:#1D4ED8;">O / UM</div>
+      <ul id="list-m" style="margin-top:0.8rem; list-style:none; padding:0; line-height:1.6; font-weight:700; color:#047857;"></ul>
+    </div>
+    <div class="house-box female">
+      <div class="house-title" style="color:#DB2777;">🏠 Casa do FEMININO</div>
+      <div style="font-size:1.1rem; font-weight:700; color:#BE185D;">A / UMA</div>
+      <ul id="list-f" style="margin-top:0.8rem; list-style:none; padding:0; line-height:1.6; font-weight:700; color:#BE185D;"></ul>
+    </div>
+  </div>
+
+  <div class="word-card" id="card-area">
+    <div class="word-title" id="curr-pt">🥛 LEITE</div>
+    <div class="word-es" id="curr-es">Em espanhol: "la leche" (feminino)</div>
+    <div class="btn-group">
+      <button class="btn-art btn-m" onclick="answer('O')">O Leite (Masculino)</button>
+      <button class="btn-art btn-f" onclick="answer('A')">A Leite (Feminino)</button>
+    </div>
+  </div>
+
+  <div id="feedback"></div>
+
+  <script>
+    const dataset = [
+      { word: 'LEITE', es: 'la leche', correct: 'O', full: 'O leite' },
+      { word: 'ÁRVORE', es: 'el árbol', correct: 'A', full: 'A árvore' },
+      { word: 'COR', es: 'el color', correct: 'A', full: 'A cor' },
+      { word: 'SAL', es: 'la sal', correct: 'O', full: 'O sal' },
+      { word: 'MENSAGEM', es: 'el mensaje', correct: 'A', full: 'A mensagem' },
+      { word: 'VIAGEM', es: 'el viaje', correct: 'A', full: 'A viagem' }
+    ];
+
+    let idx = 0;
+
+    function renderCurrent() {
+      if (idx < dataset.length) {
+        const item = dataset[idx];
+        document.getElementById('curr-pt').textContent = item.word;
+        document.getElementById('curr-es').textContent = 'Em espanhol: "' + item.es + '"';
+      } else {
+        document.getElementById('card-area').innerHTML = '<h2>🎉 Parabéns! Você completou todas as palavras heterogenéricas!</h2>';
+        playAudio('Parabéns! Você aprendeu os gêneros dos substantivos em português!');
+      }
+    }
+
+    function answer(chosen) {
+      const item = dataset[idx];
+      const fb = document.getElementById('feedback');
+      if (chosen === item.correct) {
+        fb.innerHTML = '<div class="feedback" style="background:#D1FAE5; color:#065F46; border:2px solid #10B981;">🎉 Excelente! Dizemos <strong>' + item.full + '</strong> em português!</div>';
+        playAudio('Excelente! ' + item.full);
+        
+        const list = document.getElementById(item.correct === 'O' ? 'list-m' : 'list-f');
+        const li = document.createElement('li');
+        li.textContent = '✨ ' + item.full;
+        list.appendChild(li);
+
+        idx++;
+        setTimeout(() => { fb.innerHTML = ''; renderCurrent(); }, 1800);
+      } else {
+        fb.innerHTML = '<div class="feedback" style="background:#FEE2E2; color:#991B1B; border:2px solid #EF4444;">💙 Cuidado com a inversão! Em português o correto é <strong>' + item.full + '</strong>.</div>';
+        playAudio('Cuidado! Em português dizemos ' + item.full);
+      }
+    }
+
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    renderCurrent();
+  </script>
+</body>
+</html>

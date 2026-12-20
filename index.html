@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App PLAc Anos Iniciais — Língua de Acolhimento & DUA 3.0</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563EB">
+</head>
+<body>
+
+  <!-- CABEÇALHO DUA MULTIMODAL -->
+  <header class="main-header">
+    <div class="header-brand">
+      <span class="logo-icon">🌈</span>
+      <div>
+        <h1>PLAc Anos Iniciais</h1>
+        <span class="header-subtitle">Português Língua de Acolhimento & DUA 3.0 (v5.0)</span>
+      </div>
+    </div>
+    <nav class="role-selector">
+      <button id="btn-tab-kids" class="tab-btn active" onclick="switchTab('kids')">👧👦 Espaço Criança</button>
+      <button id="btn-tab-teacher" class="tab-btn" onclick="switchTab('teacher')">👩‍🏫 Formação Docente</button>
+      <button id="btn-tab-seq" class="tab-btn" onclick="switchTab('seq')">📚 Sequências Didáticas</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= ESPAÇO DA CRIANÇA ================= -->
+    <section id="section-kids" class="tab-content active">
+      
+      <!-- Banner de Boas-Vindas Translíngue -->
+      <div class="welcome-banner">
+        <div class="banner-badge">Acolhimento & Diversidade Linguística</div>
+        <div class="banner-flex">
+          <div class="banner-avatar">🎈✨</div>
+          <div class="banner-text">
+            <h2>¡Bienvenido(a)! Bem-vindo(a) à nossa escola!</h2>
+            <p>Escolha um dos jogos interativos abaixo para treinar os sons do português, aprender vocabulário e brincar com os colegas!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRILHAS LÚDICAS DOS 6 JOGOS -->
+      <h3 class="section-title">🗺️ Central de Jogos Educativos Interativos (PLAc + DUA 3.0)</h3>
+      <div class="tracks-grid">
+
+        <!-- JOGO 1: VILA DOS SONS (FONÉTICA) -->
+        <article class="track-card card-phonetics">
+          <div class="card-header-tag tag-purple">🔊 Mapeamento Fonológico</div>
+          <div class="card-icon-illustration">🎧🦁</div>
+          <h3>Vila dos Sons Fonéticos</h3>
+          <p>Treine o som do <strong>ÃO</strong>, a abelhinha do <strong>/Z/</strong>, a oposição <strong>/B/ vs /V/</strong> e as vogais abertas (<strong>avó x avô</strong>).</p>
+          <div class="track-progress"><div class="progress-bar" style="width: 100%;"></div></div>
+          <a href="jogos/sons/index.html" class="action-btn btn-purple" style="display:block; text-decoration:none;">🎮 Entrar na Vila dos Sons</a>
+        </article>
+
+        <!-- JOGO 2: CASA DOS ARTIGOS (HETEROGENÉRICOS) -->
+        <article class="track-card card-morphemics">
+          <div class="card-header-tag tag-green">🏰 Morfologia</div>
+          <div class="card-icon-illustration">🥛🌳</div>
+          <h3>Casa dos Artigos</h3>
+          <p>Classifique os substantivos heterogenéricos em português: <strong>O leite</strong> (la leche), <strong>A árvore</strong> (el árbol), <strong>A cor</strong> e <strong>O sal</strong>!</p>
+          <div class="track-progress"><div class="progress-bar" style="width: 100%;"></div></div>
+          <a href="jogos/heterogenericos/index.html" class="action-btn btn-green" style="display:block; text-decoration:none;">🏰 Jogar Casa dos Artigos</a>
+        </article>
+
+        <!-- JOGO 3: QUEBRA-CABEÇA DE CONTRAÇÕES -->
+        <article class="track-card card-coop">
+          <div class="card-header-tag tag-blue">🧩 Gramática Tátil</div>
+          <div class="card-icon-illustration">🔗🎒</div>
+          <h3>Quebra-Cabeça de Contrações</h3>
+          <p>Junte as peças de preposição e artigo para formar as contrações do português: <strong>em + a = na</strong> escola, <strong>de + o = do</strong> livro!</p>
+          <div class="track-progress"><div class="progress-bar" style="width: 100%;"></div></div>
+          <a href="jogos/contracoes/index.html" class="action-btn btn-blue" style="display:block; text-decoration:none;">🧩 Montar Contrações</a>
+        </article>
+
+        <!-- JOGO 4: JOGO DA MEMÓRIA FALSOS COGNATOS -->
+        <article class="track-card card-orange">
+          <div class="card-header-tag tag-orange">🧠 Semântica Escolar</div>
+          <div class="card-icon-illustration">🤹‍♀️🗂️</div>
+          <h3>Jogo dos Falsos Cognatos</h3>
+          <p>Descubra o significado real em português de palavras amigas que enganam: <strong>Brincar</strong> (divertir-se), <strong>Pasta</strong>, <strong>Copo</strong> e <strong>Sobrenome</strong>!</p>
+          <div class="track-progress"><div class="progress-bar" style="width: 100%;"></div></div>
+          <a href="jogos/falsosamigos/index.html" class="action-btn btn-orange" style="display:block; text-decoration:none;">🧠 Jogar Memória dos Cognatos</a>
+        </article>
+
+        <!-- JOGO 5: MERCADO INTERCULTURAL -->
+        <article class="track-card card-culture">
+          <div class="card-header-tag tag-pink">🛒 PLAc + Matemática</div>
+          <div class="card-icon-illustration">🫓🥟</div>
+          <h3>Feira do Mercado Intercultural</h3>
+          <p>Compre comidas latinas e brasileiras com moedas (R$), calcule o troco e treine diálogos de compra com áudio!</p>
+          <div class="track-progress"><div class="progress-bar" style="width: 100%;"></div></div>
+          <a href="jogos/mercado/index.html" class="action-btn btn-pink" style="display:block; text-decoration:none;">🛍️ Abrir Feira do Mercado</a>
+        </article>
+
+        <!-- JOGO 6: CAMINHO DO ACOLHIMENTO -->
+        <article class="track-card card-coop">
+          <div class="card-header-tag tag-teal">🎲 Jogo Cooperativo</div>
+          <div class="card-icon-illustration">🤝🏫</div>
+          <h3>Caminho do Acolhimento</h3>
+          <p>Jogo de tabuleiro sem perdedores: ajude o Amigo Viajante a chegar na escola com cartões de empatia e acolhimento!</p>
+          <div class="track-progress"><div class="progress-bar" style="width: 100%;"></div></div>
+          <a href="jogos/caminho/index.html" class="action-btn btn-teal" style="display:block; text-decoration:none;">🎲 Jogar Tabuleiro Cooperativo</a>
+        </article>
+
+      </div>
+
+      <!-- CANTO DO ACOLHIMENTO RÁPIDO (CARTÕES DE VOZ) -->
+      <div class="quick-cards-section" style="margin-top: 2.5rem;">
+        <h3 class="section-title">💬 Cartões de Voz Rápida para a Rotina Escolar</h3>
+        <div class="cards-welcoming-grid">
+          <div class="welcome-voice-card">
+            <div class="voice-card-icon">🙋‍♂️</div>
+            <div class="voice-card-pt">Pode me ajudar, por favor?</div>
+            <div class="voice-card-es">¿Me puedes ayudar, por favor?</div>
+            <button class="audio-btn" onclick="playAudio('Pode me ajudar, por favor?')">🔊 Ouvir em PT</button>
+          </div>
+          <div class="welcome-voice-card">
+            <div class="voice-card-icon">🚽</div>
+            <div class="voice-card-pt">Posso ir ao banheiro?</div>
+            <div class="voice-card-es">¿Puedo ir al baño?</div>
+            <button class="audio-btn" onclick="playAudio('Posso ir ao banheiro?')">🔊 Ouvir em PT</button>
+          </div>
+          <div class="welcome-voice-card">
+            <div class="voice-card-icon">💧</div>
+            <div class="voice-card-pt">Quero beber água.</div>
+            <div class="voice-card-es">Quiero tomar agua.</div>
+            <button class="audio-btn" onclick="playAudio('Quero beber água.')">🔊 Ouvir em PT</button>
+          </div>
+          <div class="welcome-voice-card">
+            <div class="voice-card-icon">🍎</div>
+            <div class="voice-card-pt">Qual é a merenda de hoje?</div>
+            <div class="voice-card-es">¿Cuál es la merienda de hoy?</div>
+            <button class="audio-btn" onclick="playAudio('Qual é a merenda de hoje?')">🔊 Ouvir em PT</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= ESPAÇO DO PROFESSOR (FORMAÇÃO DOCENTE) ================= -->
+    <section id="section-teacher" class="tab-content">
+      
+      <div class="teacher-banner">
+        <h2>👩‍🏫 Formação Docente Ampliada (PLAc + DUA 3.0 + Interlíngua)</h2>
+        <p>Diretrizes metodológicas, roteiro formativo de 4 horas e critérios de avaliação formativa sem filtros punitivos.</p>
+        <a href="docentes/index.html" class="action-btn btn-purple" style="display:inline-block; margin-top:1rem; width:auto; text-decoration:none; padding: 0.7rem 1.5rem;">📖 Acessar Módulo Formativo Completo & Sequências</a>
+      </div>
+
+      <div class="teacher-grid">
+
+        <article class="teacher-card">
+          <div class="teacher-card-badge">Fundamentação PLAc</div>
+          <h3>🔊 Desafios Fonológicos e Morfossintáticos</h3>
+          <ul>
+            <li><strong>Vogais Nasais (/ão/):</strong> Treino focado na produção do til (~) sem a adição de consoante nasal final (ex: pronunciar <em>pão</em> e não <em>pan</em>).</li>
+            <li><strong>Par Mínimo /B/ vs /V/:</strong> Sensibilização tátil-articulatória do /v/ labiodental contra a bilabialização do espanhol.</li>
+            <li><strong>Fricativa Sonora /Z/:</strong> Exercício da "abelhinha Zuzu" para vibração das cordas vocais em <em>casa</em> [z].</li>
+            <li><strong>Heterogenéricos e Contrações:</strong> Mediação tátil das inversões de gênero (<em>o leite</em>, <em>a árvore</em>) e fusão de preposição/artigo (<em>em + a = na</em>).</li>
+          </ul>
+        </article>
+
+        <article class="teacher-card">
+          <div class="teacher-card-badge">Formação de 4 Horas</div>
+          <h3>🎓 Roteiro do Processo Formativo</h3>
+          <ul>
+            <li><strong>Tema 1:</strong> Princípios do DUA 3.0 e da Translinguagem na Alfabetização Inicial.</li>
+            <li><strong>Tema 2:</strong> Integração Pedagógica dos Mini-Jogos em Estações de Aprendizagem.</li>
+            <li><strong>Tema 3:</strong> Prática Guiada e Tutoria em Duplas Mistas (Criança Hispanofalante + Criança Brasileira).</li>
+          </ul>
+        </article>
+
+        <article class="teacher-card">
+          <div class="teacher-card-badge">Avaliação Formativa</div>
+          <h3>📊 Acompanhamento da Interlíngua</h3>
+          <p>A avaliação no PLAc infantil é qualitativa e contínua. As substituições fonéticas e trocas de gênero são registradas como etapas naturais da <strong>interlíngua</strong>. O aplicativo reduz o filtro afetivo e permite errar em ambiente seguro.</p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ================= ESPAÇO DE SEQUÊNCIAS DIDÁTICAS ================= -->
+    <section id="section-seq" class="tab-content">
+      
+      <div class="teacher-banner" style="border-left-color: var(--teal-accent);">
+        <h2 style="color: var(--teal-accent);">📚 Sequências Didáticas Práticas (Alinhadas à BNCC)</h2>
+        <p>Propostas completas de aula articulando jogos digitais e dinâmicas presenciais para o 1º ao 5º ano dos Anos Iniciais.</p>
+        <a href="docentes/index.html" class="action-btn btn-teal" style="display:inline-block; margin-top:1rem; width:auto; text-decoration:none; padding: 0.7rem 1.5rem;">📖 Abrir Guia Completo de Sequências Didáticas</a>
+      </div>
+
+      <div class="tracks-grid">
+
+        <article class="track-card">
+          <div class="card-header-tag tag-purple">1º ao 3º Ano • Alfabetização</div>
+          <h3>🔤 Sequência 1: Consciência Fonológica & PLAc</h3>
+          <p>Uso de espelhos de mão, teste da garganta barulhenta e classificação presencial na Casa dos Artigos.</p>
+          <a href="docentes/index.html#seq1" class="action-btn btn-purple" style="display:block; text-decoration:none;">📄 Ver Plano de Aula (BNCC)</a>
+        </article>
+
+        <article class="track-card">
+          <div class="card-header-tag tag-pink">4º Ano • Matemática Intercultural</div>
+          <h3>🛒 Sequência 2: Mercado & Educação Financeira</h3>
+          <p>Simulador de orçamento com a moeda Real (R$), troco, cardápio latino e diálogos de acolhimento.</p>
+          <a href="docentes/index.html#seq2" class="action-btn btn-pink" style="display:block; text-decoration:none;">📄 Ver Plano de Aula (BNCC)</a>
+        </article>
+
+        <article class="track-card">
+          <div class="card-header-tag tag-orange">4º Ano • Língua Portuguesa</div>
+          <h3>📖 Sequência 3: Histórias que Atravessam Fronteiras</h3>
+          <p>Leitura multimodal, criação de fanzines bilíngues e rodas de pertencimento cultural.</p>
+          <a href="docentes/index.html#seq3" class="action-btn btn-orange" style="display:block; text-decoration:none;">📄 Ver Plano de Aula (BNCC)</a>
+        </article>
+
+        <article class="track-card">
+          <div class="card-header-tag tag-green">5º Ano • Ciências & Geociências</div>
+          <h3>💧 Sequência 4: O Ciclo da Água na Garrafa</h3>
+          <p>Experimento prático com garrafa plástica, glossário tátil PLAc e simulação de movimentos corporais.</p>
+          <a href="docentes/index.html#seq4" class="action-btn btn-green" style="display:block; text-decoration:none;">📄 Ver Plano de Aula (BNCC)</a>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <p><strong>App PLAc Anos Iniciais (v5.0)</strong> — Português Língua de Acolhimento, DUA 3.0 & Sequências Didáticas</p>
+    <p class="footer-sub">Recurso Educacional Aberto (REA) | Repositório Completo Pronto para o GitHub Pages</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').then(() => {
+        console.log('Service Worker v5.0 registrado com sucesso!');
+      });
+    }
+  </script>
+</body>
+</html>

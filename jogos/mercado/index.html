@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feira do Mercado Intercultural — PLAc + Matemática</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #FFFBEB; color: #1E293B; padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+    h1 { color: #D97706; text-align: center; margin-bottom: 0.5rem; }
+    p.sub { text-align: center; color: #78350F; margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .wallet-box { background: #FEF3C7; border: 3px dashed #F59E0B; padding: 1rem; border-radius: 12px; font-weight: 700; font-size: 1.2rem; text-align: center; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    .card { background: white; border: 2px solid #FCD34D; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .card h3 { font-size: 1.1rem; color: #92400E; margin-bottom: 0.3rem; }
+    .card .price { font-weight: 800; color: #059669; font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .btn-buy { background: #10B981; color: white; border: none; padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; }
+    .btn-buy:hover { background: #059669; }
+    .cart-summary { background: white; border: 3px solid #10B981; padding: 1.2rem; border-radius: 12px; margin-top: 2rem; }
+    .audio-phrase { background: #EFF6FF; border: 1px solid #60A5FA; padding: 0.8rem; border-radius: 8px; margin-top: 1rem; font-weight: 600; color: #1E40AF; text-align: center; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  
+  <div style="background:#DBEAFE; border:2px solid #93C5FD; padding:0.8rem; border-radius:12px; margin-bottom:1.2rem; display:flex; gap:0.6rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+    <a href="../../index.html" style="background:#2563EB; color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.9rem;">⬅ Tela Inicial</a>
+    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+      <a href="../sons/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🔊 Sons</a>
+      <a href="../heterogenericos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🏰 Artigos</a>
+      <a href="../contracoes/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧩 Contrações</a>
+      <a href="../falsosamigos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧠 Cognatos</a>
+      <a href="../mercado/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🛒 Mercado</a>
+      <a href="../caminho/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🎲 Tabuleiro</a>
+      <a href="../../docentes/index.html" style="background:#7C3AED; color:white; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">📚 Docentes</a>
+    </div>
+  </div>
+
+
+  <h1>🛒 Feira do Mercado Intercultural</h1>
+  <p class="sub">Atividade lúdica de Matemática (Moeda Real R$) e Português Língua de Acolhimento (PLAc)</p>
+
+  <div class="wallet-box">
+    💵 Seu Orçamento de Compra: <span id="budget">R$ 50,00</span>
+  </div>
+
+  <div class="audio-phrase" onclick="playAudio('Quanto custa a arepa? Custa dez reais. Aqui está o dinheiro!')">
+    🔊 Diálogo de Compra: <em>"Quanto custa? Custa R$ 10,00. Aqui está o dinheiro!"</em>
+  </div>
+
+  <h2 style="margin: 1.5rem 0 1rem 0; color: #92400E;">Alimentos Típicos Latino-Americanos e Brasileiros</h2>
+
+  <div class="grid">
+    <div class="card">
+      <div style="font-size:3rem;">🫓</div>
+      <h3>Arepa Venezolana</h3>
+      <p class="price">R$ 10,00</p>
+      <button class="btn-buy" onclick="buyItem('Arepa', 10)">🛒 Comprar Arepa</button>
+    </div>
+    <div class="card">
+      <div style="font-size:3rem;">🥟</div>
+      <h3>Empanada</h3>
+      <p class="price">R$ 8,00</p>
+      <button class="btn-buy" onclick="buyItem('Empanada', 8)">🛒 Comprar Empanada</button>
+    </div>
+    <div class="card">
+      <div style="font-size:3rem;">🍗</div>
+      <h3>Coxinha Brasileira</h3>
+      <p class="price">R$ 6,00</p>
+      <button class="btn-buy" onclick="buyItem('Coxinha', 6)">🛒 Comprar Coxinha</button>
+    </div>
+    <div class="card">
+      <div style="font-size:3rem;">🍌</div>
+      <h3>Banana Doce</h3>
+      <p class="price">R$ 4,00</p>
+      <button class="btn-buy" onclick="buyItem('Banana', 4)">🛒 Comprar Banana</button>
+    </div>
+  </div>
+
+  <div class="cart-summary">
+    <h3>🛍️ Carrinho de Compras</h3>
+    <ul id="cart-list" style="margin: 0.8rem 0; padding-left: 1.2rem;">
+      <li>Nenhum item comprado ainda.</li>
+    </ul>
+    <p><strong>Total Gasto:</strong> <span id="total-spent">R$ 0,00</span></p>
+    <p><strong>Troco / Saldo Restante:</strong> <span id="change-left" style="color:#059669; font-weight:800;">R$ 50,00</span></p>
+  </div>
+
+  <script>
+    let budget = 50;
+    let spent = 0;
+    let items = [];
+
+    function buyItem(name, price) {
+      if (budget >= price) {
+        budget -= price;
+        spent += price;
+        items.push(name + ' (R$ ' + price + ',00)');
+        updateCart();
+        playAudio('Você comprou ' + name + ' por ' + price + ' reais! Seu troco é ' + budget + ' reais.');
+      } else {
+        alert('Ops! Saldo insuficiente para esta compra.');
+        playAudio('Ops! Você não tem dinheiro suficiente.');
+      }
+    }
+
+    function updateCart() {
+      document.getElementById('budget').textContent = 'R$ ' + budget + ',00';
+      document.getElementById('total-spent').textContent = 'R$ ' + spent + ',00';
+      document.getElementById('change-left').textContent = 'R$ ' + budget + ',00';
+      
+      const cartList = document.getElementById('cart-list');
+      cartList.innerHTML = '';
+      items.forEach(it => {
+        const li = document.createElement('li');
+        li.textContent = it;
+        cartList.appendChild(li);
+      });
+    }
+
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    }
+  </script>
+</body>
+</html>

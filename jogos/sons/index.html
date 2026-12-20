@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vila dos Sons Fonéticos — PLAc Anos Iniciais</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #F3E8FF; color: #1E293B; padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+    h1 { color: #6D28D9; text-align: center; margin-bottom: 0.5rem; }
+    p.sub { text-align: center; color: #5B21B6; margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .stage-card { background: white; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 2px solid #DDD6FE; }
+    .stage-title { color: #7C3AED; font-size: 1.2rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+    .btn-audio { background: #8B5CF6; color: white; border: none; padding: 0.7rem 1.4rem; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 1rem; margin: 0.5rem 0; }
+    .btn-audio:hover { background: #7C3AED; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+    .opt-btn { background: #F8FAFC; border: 2px solid #CBD5E1; padding: 1rem; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; text-align: center; }
+    .opt-btn:hover { background: #F3E8FF; border-color: #8B5CF6; }
+    .feedback { margin-top: 1rem; padding: 1rem; border-radius: 10px; font-weight: 700; }
+    .success { background: #D1FAE5; color: #065F46; border: 2px solid #10B981; }
+    .error { background: #FEE2E2; color: #991B1B; border: 2px solid #EF4444; }
+  </style>
+</head>
+<body>
+
+  
+  <div style="background:#DBEAFE; border:2px solid #93C5FD; padding:0.8rem; border-radius:12px; margin-bottom:1.2rem; display:flex; gap:0.6rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+    <a href="../../index.html" style="background:#2563EB; color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.9rem;">⬅ Tela Inicial</a>
+    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+      <a href="../sons/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🔊 Sons</a>
+      <a href="../heterogenericos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🏰 Artigos</a>
+      <a href="../contracoes/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧩 Contrações</a>
+      <a href="../falsosamigos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧠 Cognatos</a>
+      <a href="../mercado/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🛒 Mercado</a>
+      <a href="../caminho/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🎲 Tabuleiro</a>
+      <a href="../../docentes/index.html" style="background:#7C3AED; color:white; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">📚 Docentes</a>
+    </div>
+  </div>
+
+
+  <h1>🔊 Vila dos Sons Fonéticos</h1>
+  <p class="sub">Desafios auditivos para praticar a pronúncia em Português do Brasil!</p>
+
+  <!-- ETAPA 1: DITONGO NASAL ÃO -->
+  <div class="stage-card">
+    <div class="stage-title">🍞 1. Ditongo Nasal: Som do "ÃO"</div>
+    <p>Escute o som e descubra qual palavra tem o som nasalizado final <strong>~ (til)</strong>:</p>
+    <button class="btn-audio" onclick="playAudio('PÃO')">🔊 Ouvir Palavra: "PÃO"</button>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="check('s1', true, 'Excelente! PÃO tem o som nasal ~ÃO. Não dizemos pan nem pau!')">🍞 PÃO (Nasal ~ÃO)</button>
+      <button class="opt-btn" onclick="check('s1', false, 'Atenção! Pau é oral. Pão faz o som nasal no nariz!')">🪵 PAU (Oral)</button>
+    </div>
+    <div id="feedback-s1"></div>
+  </div>
+
+  <!-- ETAPA 2: PAR MÍNIMO /B/ vs /V/ -->
+  <div class="stage-card">
+    <div class="stage-title">🐮 2. Par Mínimo: /B/ vs /V/</div>
+    <p>Em espanhol "B" e "V" têm o mesmo som. Em português, o <strong>V</strong> encosta os dentes no lábio inferior!</p>
+    <button class="btn-audio" onclick="playAudio('VACA')">🔊 Ouvir Palavra: "VACA"</button>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="check('s2', true, 'Perfeito! Vaca começa com /V/ (dentes no lábio inferior).')">🐮 Vaca (/V/)</button>
+      <button class="opt-btn" onclick="check('s2', false, 'Ops! Baca é com B (lábios juntos). O correto é Vaca!')">👄 Baca (/B/)</button>
+    </div>
+    <div id="feedback-s2"></div>
+  </div>
+
+  <!-- ETAPA 3: SOM DA ABELHINHA /Z/ -->
+  <div class="stage-card">
+    <div class="stage-title">🐝 3. Fricativa Sonora /Z/ (Zumbido da Abelhinha)</div>
+    <p>O som do <strong>S entre vogais</strong> faz zumbido de abelhinha (ZZZZZ). Qual palavra vibrou?</p>
+    <button class="btn-audio" onclick="playAudio('CASA')">🔊 Ouvir Palavra: "CASA"</button>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="check('s3', true, 'Muito bem! CASA tem o som vibrante do Z (ca-za).')">🏠 Casa (/Z/ abelhinha)</button>
+      <button class="opt-btn" onclick="check('s3', false, 'Atenção! Caça é com som de SS (ca-ça). Casa faz zumbido!')">🎯 Caça (/S/ sem zumbido)</button>
+    </div>
+    <div id="feedback-s3"></div>
+  </div>
+
+  <!-- ETAPA 4: VOGAIS ABERTAS AVÓ x AVÔ -->
+  <div class="stage-card">
+    <div class="stage-title">👵👨 4. Vogais Tônicas Abertas: Avó vs Avô</div>
+    <p>A <strong>Avó [ɔ]</strong> tem o som aberto (chapéuzinho de vovó). O <strong>Avô [o]</strong> tem o som fechado!</p>
+    <button class="btn-audio" onclick="playAudio('AVÓ')">🔊 Ouvir Palavra: "AVÓ"</button>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="check('s4', true, 'Parabéns! AVÓ tem a vogal aberta [ɔ] com acento agudo.')">👵 Avó (Vogal Aberta)</button>
+      <button class="opt-btn" onclick="check('s4', false, 'Avô tem a vogal fechada [o]. Vamos ouvir de novo?')">👴 Avô (Vogal Fechada)</button>
+    </div>
+    <div id="feedback-s4"></div>
+  </div>
+
+  <script>
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR';
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function check(stageId, isCorrect, msg) {
+      const fb = document.getElementById('feedback-' + stageId);
+      if (isCorrect) {
+        fb.innerHTML = '<div class="feedback success">🎉 ' + msg + '</div>';
+        playAudio('Muito bem! Você acertou!');
+      } else {
+        fb.innerHTML = '<div class="feedback error">💙 ' + msg + '</div>';
+        playAudio('Tente novamente!');
+      }
+    }
+  </script>
+</body>
+</html>

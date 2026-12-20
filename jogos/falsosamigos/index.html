@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Memória dos Falsos Cognatos — PLAc Anos Iniciais</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #FEF3C7; color: #1E293B; padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+    h1 { color: #D97706; text-align: center; margin-bottom: 0.5rem; }
+    p.sub { text-align: center; color: #92400E; margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card-item { background: white; border: 3px solid #F59E0B; border-radius: 14px; padding: 1.2rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .card-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+    .card-pt { font-size: 1.2rem; font-weight: 800; color: #B45309; margin-bottom: 0.3rem; }
+    .card-meaning { font-size: 0.95rem; color: #1E293B; font-weight: 600; margin-bottom: 0.5rem; }
+    .card-alert { background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; font-size: 0.85rem; padding: 0.4rem; border-radius: 6px; font-style: italic; }
+    .btn-listen { background: #F59E0B; color: white; border: none; padding: 0.5rem; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 0.8rem; }
+  </style>
+</head>
+<body>
+
+  
+  <div style="background:#DBEAFE; border:2px solid #93C5FD; padding:0.8rem; border-radius:12px; margin-bottom:1.2rem; display:flex; gap:0.6rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+    <a href="../../index.html" style="background:#2563EB; color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.9rem;">⬅ Tela Inicial</a>
+    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+      <a href="../sons/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🔊 Sons</a>
+      <a href="../heterogenericos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🏰 Artigos</a>
+      <a href="../contracoes/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧩 Contrações</a>
+      <a href="../falsosamigos/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🧠 Cognatos</a>
+      <a href="../mercado/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🛒 Mercado</a>
+      <a href="../caminho/index.html" style="background:white; border:1px solid #3B82F6; color:#1E40AF; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">🎲 Tabuleiro</a>
+      <a href="../../docentes/index.html" style="background:#7C3AED; color:white; text-decoration:none; padding:0.4rem 0.7rem; border-radius:6px; font-weight:700; font-size:0.8rem;">📚 Docentes</a>
+    </div>
+  </div>
+
+
+  <h1>🧠 Jogo dos Falsos Cognatos</h1>
+  <p class="sub">Descubra o significado real em Português dessas palavras amigas que enganam!</p>
+
+  <div class="cards-grid">
+    
+    <div class="card-item">
+      <div class="card-icon">🤹‍♀️</div>
+      <div class="card-pt">BRINCAR</div>
+      <div class="card-meaning">Divertir-se / Jogar com amigos</div>
+      <div class="card-alert">⚠️ Em espanhol significa pular (brincar)</div>
+      <button class="btn-listen" onclick="playAudio('Brincar em português significa divertir-se e jogar com os amigos!')">🔊 Ouvir Significado</button>
+    </div>
+
+    <div class="card-item">
+      <div class="card-icon">📁</div>
+      <div class="card-pt">PASTA</div>
+      <div class="card-meaning">Pasta de documentos ou de dente</div>
+      <div class="card-alert">⚠️ Em espanhol significa macarrão (pasta)</div>
+      <button class="btn-listen" onclick="playAudio('Pasta em português é a pasta de trabalhos ou de dente!')">🔊 Ouvir Significado</button>
+    </div>
+
+    <div class="card-item">
+      <div class="card-icon">🥛</div>
+      <div class="card-pt">COPO</div>
+      <div class="card-meaning">Recipiente para beber água ou suco</div>
+      <div class="card-alert">⚠️ Em espanhol significa floco de neve</div>
+      <button class="btn-listen" onclick="playAudio('Copo em português é para beber água ou suco!')">🔊 Ouvir Significado</button>
+    </div>
+
+    <div class="card-item">
+      <div class="card-icon">📜</div>
+      <div class="card-pt">SOBRENOME</div>
+      <div class="card-meaning">Nome de família (ex: Silva, Santos)</div>
+      <div class="card-alert">⚠️ Em espanhol é apellido (sobrenombre é apelido)</div>
+      <button class="btn-listen" onclick="playAudio('Sobrenome em português é o nome da família!')">🔊 Ouvir Significado</button>
+    </div>
+
+  </div>
+
+  <script>
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    }
+  </script>
+</body>
+</html>
